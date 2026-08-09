@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sideline — a tape-deck music player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="deck-wrap">
+
+  <!-- Header / search -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">SIDE&nbsp;A</span>
+      <span class="brand-name">Sideline</span>
+    </div>
+    <form id="searchForm" class="search-form" autocomplete="off">
+      <input id="searchInput" type="text" placeholder="Search a track, artist, or paste a YouTube link…" />
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+    <button id="settingsBtn" class="icon-btn" aria-label="API key settings" title="YouTube API key">⚙</button>
+  </header>
+
+  <main class="main-grid">
+
+    <!-- Cassette deck panel -->
+    <section class="deck-panel" aria-label="Now playing">
+      <div class="cassette" id="cassette">
+        <svg class="reel-track" viewBox="0 0 320 140" aria-hidden="true">
+          <rect x="4" y="4" width="312" height="132" rx="10" class="cassette-shell"/>
+          <line x1="98" y1="70" x2="222" y2="70" class="tape-line"/>
+          <g class="reel reel-left" id="reelLeft" style="transform-origin:98px 70px;">
+            <circle cx="98" cy="70" r="34" class="reel-rim"/>
+            <circle cx="98" cy="70" r="10" class="reel-hub"/>
+            <line x1="98" y1="42" x2="98" y2="98" class="reel-spoke"/>
+            <line x1="70" y1="70" x2="126" y2="70" class="reel-spoke"/>
+            <line x1="78" y1="50" x2="118" y2="90" class="reel-spoke"/>
+            <line x1="78" y1="90" x2="118" y2="50" class="reel-spoke"/>
+          </g>
+          <g class="reel reel-right" id="reelRight" style="transform-origin:222px 70px;">
+            <circle cx="222" cy="70" r="34" class="reel-rim"/>
+            <circle cx="222" cy="70" r="10" class="reel-hub"/>
+            <line x1="222" y1="42" x2="222" y2="98" class="reel-spoke"/>
+            <line x1="194" y1="70" x2="250" y2="70" class="reel-spoke"/>
+            <line x1="202" y1="50" x2="242" y2="90" class="reel-spoke"/>
+            <line x1="202" y1="90" x2="242" y2="50" class="reel-spoke"/>
+          </g>
+          <rect x="40" y="8" width="240" height="20" rx="3" class="tape-label-strip"/>
+        </svg>
+      </div>
+
+      <div class="tape-label">
+        <span class="label-eyebrow" id="trackEyebrow">NOTHING LOADED</span>
+        <h1 id="trackTitle">Search to cue up a track</h1>
+        <p id="trackArtist">—</p>
+      </div>
+
+      <div class="progress-row">
+        <span id="timeCurrent" class="time mono">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" class="seek" />
+        <span id="timeTotal" class="time mono">0:00</span>
+      </div>
+
+      <div class="transport">
+        <button id="prevBtn" class="transport-btn" aria-label="Previous">⏮</button>
+        <button id="playBtn" class="transport-btn transport-btn--main" aria-label="Play">▶</button>
+        <button id="nextBtn" class="transport-btn" aria-label="Next">⏭</button>
+        <div class="volume-wrap">
+          <span class="mono vol-icon">VOL</span>
+          <input id="volume" type="range" min="0" max="100" value="80" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Queue / J-card listing -->
+    <section class="jcard" aria-label="Track listing">
+      <div class="jcard-head">
+        <span>TRACK LISTING</span>
+        <span id="queueCount" class="mono">00</span>
+      </div>
+      <ol id="queueList" class="queue-list">
+        <li class="queue-empty">Your queue is empty. Search above to add tracks.</li>
+      </ol>
+    </section>
+
+  </main>
+</div>
+
+<!-- Settings modal for API key -->
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>YouTube Data API key</h2>
+    <p>Search needs a YouTube Data API v3 key. Playback itself never needs one — this is only for finding tracks. <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Get a free key</a>.</p>
+    <input id="apiKeyInput" type="text" placeholder="Paste your API key" class="mono" />
+    <label class="remember-row"><input type="checkbox" id="rememberKey" /> Remember on this device</label>
+    <div class="modal-actions">
+      <button id="saveKeyBtn" class="primary-btn">Save</button>
+      <button id="closeModalBtn" class="ghost-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="player"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="script.js"></script>
+</body>
+</html>
